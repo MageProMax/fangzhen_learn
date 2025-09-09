@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot name="first_robot">
+    <!-- robot body -->
+    <link name="base_link">
+        <!-- the appearance description-->
+        <visual>
+             <!--the rotation and excursion along the geometric center by self -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- the geometric shape -->
+            <geometry>
+                <!-- cylinder radius=0.10m  length=0.12m -->
+                <cylinder radius="0.10" length="0.12"/>
+            </geometry>
+            <!-- material color -->
+            <material name="white">
+                <color rgba="1.0 1.0 1.0 0.5"/>
+            </material>
+
+        </visual>
+
+    </link>
+
+    <link name="imu_link">
+        <!-- the appearance description-->
+        <visual>
+             <!--the rotation and excursion along the geometric center by self -->
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <!-- the geometric shape -->
+            <geometry>
+                <box size="0.02 0.02 0.02"/>
+            </geometry>
+            <!-- material color -->
+            <material name="black">
+                <color rgba="0.0 0.0 0.0 0.5"/>
+            </material>
+
+        </visual>
+
+    </link>
+    <!-- robot joint,used to assemble the components of the robot-->
+    <joint name="imu_joint" type="fixed">
+        <origin xyz="0.0 0.0 0.03" rpy="0.0 0.0 0.0"/>
+        <parent link="base_link"/>
+        <child link="imu_link"/>
+
+    </joint>
+</robot>
